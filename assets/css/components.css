@@ -96,7 +96,7 @@
 }
 .biz-card:hover { background: var(--navy-800); border-color: var(--navy-800); transform: translateY(-6px); }
 .biz-card:hover::before { transform: scaleX(1); }
-.biz-card__num { font-size: 13px; font-weight: 700; letter-spacing: 0.12em; color: var(--gray-400); }
+.biz-card__num { font-size: 13px; font-weight: 700; letter-spacing: 0.12em; color: var(--text-muted); }
 .biz-card__icon { width: 46px; height: 46px; margin: 18px 0 20px; color: var(--red-500); transition: color 0.35s var(--ease); }
 .biz-card__title { font-size: 22px; transition: color 0.35s var(--ease); }
 .biz-card__desc { margin-top: 12px; font-size: 15px; color: var(--text-muted); transition: color 0.35s var(--ease); }
@@ -108,6 +108,7 @@
 .biz-card__arrow svg { width: 13px; height: 13px; transition: transform 0.3s var(--ease); }
 .biz-card:hover .biz-card__title,
 .biz-card:hover .biz-card__arrow { color: var(--white); }
+.biz-card:hover .biz-card__num,
 .biz-card:hover .biz-card__desc { color: rgba(255, 255, 255, 0.62); }
 .biz-card:hover .biz-card__icon { color: var(--red-400); }
 .biz-card:hover .biz-card__arrow svg { transform: translateX(4px); }
@@ -171,7 +172,7 @@
   font-weight: 700;
   letter-spacing: 0;
 }
-.badge--ongoing { background: rgba(217, 49, 40, 0.09); color: var(--red-500); }
+.badge--ongoing { background: rgba(217, 49, 40, 0.09); color: var(--red-text); }
 .badge--done { background: var(--gray-100); color: var(--gray-600); }
 .badge--new { background: var(--red-500); color: var(--white); }
 
