@@ -121,7 +121,7 @@ def build_page(template, item, prev, nxt):
     desc_src = item.get("summary") or "{} — (주)람코리아 {} 실적입니다.".format(title, item.get("category", ""))
     desc = esc(plain(desc_src, "").strip())
     url = "{}/projects/{}".format(SITE, page_name(item))
-    full_title = esc(title + " | (주)람코리아")
+    full_title = esc(title + " | 람코리아")
 
     out = template
     subs = [
