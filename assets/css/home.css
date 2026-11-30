@@ -132,7 +132,7 @@
   box-shadow: var(--shadow-lg);
 }
 .philosophy__badge strong { display: block; font-size: 30px; font-weight: 800; line-height: 1.2; }
-.philosophy__badge span { font-size: 13px; opacity: 0.85; }
+.philosophy__badge span { font-size: 13px; }
 
 .ram-letters { display: grid; gap: 14px; margin-top: 32px; }
 .ram-letters li {
@@ -235,7 +235,7 @@
   white-space: nowrap;
   transition: color 0.2s var(--ease);
 }
-.news__date { flex: none; font-size: 14px; color: var(--gray-400); }
+.news__date { flex: none; font-size: 14px; color: var(--text-muted); }
 @media (max-width: 900px) { .news { grid-template-columns: 1fr; } }
 
 /* ---------- 6. 문의 CTA ---------- */

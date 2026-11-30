@@ -16,6 +16,8 @@
   --red-600: #B3241D;
   --red-500: #D93128;
   --red-400: #E8615A;
+  /* 밝은 배경 위 작은 빨간 글자용 — CI 레드와 같은 색감, WCAG AA 4.5:1 충족 */
+  --red-text: #C6291F;
 
   /* Neutral */
   --white: #ffffff;
@@ -141,7 +143,7 @@ address { font-style: normal; }
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--red-500);
+  color: var(--red-text);
 }
 .t-eyebrow::after {
   content: "";
@@ -153,7 +155,7 @@ address { font-style: normal; }
 }
 .t-eyebrow.is-center::after { margin-left: auto; margin-right: auto; }
 
-.text-accent  { color: var(--red-500); }
+.text-accent  { color: var(--red-text); }
 .text-muted   { color: var(--text-muted); }
 .text-center  { text-align: center; }
 
@@ -164,7 +166,7 @@ address { font-style: normal; }
   border: 1px dashed var(--red-400);
   border-radius: 3px;
   background: rgba(217, 49, 40, 0.05);
-  color: var(--red-500);
+  color: var(--red-text);
   font-size: 0.9em;
   font-weight: 600;
   letter-spacing: 0;

@@ -105,7 +105,7 @@
   transition: background 0.18s var(--ease), color 0.18s var(--ease);
 }
 .gnb__sub a:hover,
-.gnb__sub a.is-current { background: var(--gray-50); color: var(--red-500); font-weight: 600; }
+.gnb__sub a.is-current { background: var(--gray-50); color: var(--red-text); font-weight: 600; }
 
 /* 헤더 우측 전화 */
 .header__tel {
@@ -262,7 +262,7 @@ body.is-nav-open { overflow: hidden; }
 }
 .footer__brand .logo { margin-bottom: 20px; }
 .footer__info dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; }
-.footer__info dt { color: rgba(255, 255, 255, 0.42); }
+.footer__info dt { color: rgba(255, 255, 255, 0.6); }
 .footer__info dd { color: rgba(255, 255, 255, 0.78); }
 
 .footer__links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
@@ -278,7 +278,7 @@ body.is-nav-open { overflow: hidden; }
   gap: 16px;
   padding: 22px 0 32px;
   font-size: 13px;
-  color: rgba(255, 255, 255, 0.42);
+  color: rgba(255, 255, 255, 0.6);
 }
 .footer__policy { display: flex; flex-wrap: wrap; gap: 20px; }
 .footer__policy a:hover { color: var(--white); }

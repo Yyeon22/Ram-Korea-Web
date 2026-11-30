@@ -100,7 +100,7 @@ def render_detail(item, prev, nxt):
     return (
         '<div class="gallery" style="margin-bottom:48px">' + gallery + "</div>\n"
         '      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:16px">'
-        '<span class="t-caption" style="color:var(--red-500);font-weight:700">' + esc(item.get("category")) + "</span>"
+        '<span class="t-caption" style="color:var(--red-text);font-weight:700">' + esc(item.get("category")) + "</span>"
         + stage + "</div>\n"
         '      <h2 class="t-h3" style="margin-bottom:24px">' + ph(item["title"]) + "</h2>\n"
         "      " + summary + "\n"

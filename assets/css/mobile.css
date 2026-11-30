@@ -128,6 +128,7 @@
   .biz-card:hover::before { transform: scaleX(0); }
   .biz-card:hover .biz-card__title,
   .biz-card:hover .biz-card__arrow { color: var(--navy-800); }
+  .biz-card:hover .biz-card__num,
   .biz-card:hover .biz-card__desc { color: var(--text-muted); }
   .biz-card:hover .biz-card__icon { color: var(--red-500); }
   .biz-card:hover .biz-card__arrow svg { transform: none; }
