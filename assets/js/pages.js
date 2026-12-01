@@ -14,7 +14,11 @@
   /* 주소창 쿼리값 읽기 — 예) ?id=sample-01 */
   RAM.qs = function (name) {
     var m = new RegExp("[?&]" + name + "=([^&]*)").exec(location.search);
-    return m ? decodeURIComponent(m[1].replace(/\+/g, " ")) : "";
+    if (!m) return "";
+    /* %E0%A4%A 처럼 깨진 주소는 decodeURIComponent 가 예외를 던져
+       페이지 전체가 빈 화면이 되므로, 값이 없는 것으로 처리한다. */
+    try { return decodeURIComponent(m[1].replace(/\+/g, " ")); }
+    catch (e) { return ""; }
   };
 
   /* 날짜 표기 — [확인 필요] 인 경우 — 로 대체 */
@@ -49,7 +53,7 @@
       return '' +
         '<a class="card" href="' + href + '">' +
           '<div class="card__thumb">' +
-            '<img src="' + RAM.path(item.thumb) + '" alt="' + RAM.esc(item.title) + '" loading="lazy" width="800" height="600">' +
+            '<img src="' + RAM.esc(RAM.path(item.thumb)) + '" alt="' + RAM.esc(item.title) + '" loading="lazy" width="800" height="600">' +
           "</div>" +
           '<div class="card__body">' +
             '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">' +
@@ -219,7 +223,8 @@
       }
       var item = RAM_PRESS[idx];
       document.title = String(item.title).replace(/\[확인 필요[^\]]*\]/g, "보도자료") + " | (주)람코리아";
-      var link = item.link
+      /* 외부 기사 주소는 http(s) 만 링크로 만든다 (javascript:·data: 차단) */
+      var link = /^https?:\/\//i.test(String(item.link || ""))
         ? '<p style="margin-top:28px"><a class="btn btn--primary" href="' + RAM.esc(item.link) +
           '" target="_blank" rel="noopener">원문 기사 보기</a></p>'
         : "";
@@ -232,7 +237,7 @@
               (item.source ? " · " + RAM.ph(item.source) : "") + "</p>" +
           "</header>" +
           '<div class="board-view__body">' +
-            '<img src="' + RAM.path(item.image) + '" alt="' + RAM.esc(item.title) +
+            '<img src="' + RAM.esc(RAM.path(item.image)) + '" alt="' + RAM.esc(item.title) +
               '" style="width:100%;border-radius:4px;margin-bottom:28px" loading="lazy">' +
             '<div class="prose">' + toParagraphs(item.summary) + "</div>" + link +
           "</div>" +
@@ -250,7 +255,7 @@
     wrap.innerHTML = '<div class="grid grid--3">' + RAM_PRESS.map(function (p) {
       return '' +
         '<a class="card" href="' + RAM.path("pr/press.html?id=" + encodeURIComponent(p.id)) + '">' +
-          '<div class="card__thumb"><img src="' + RAM.path(p.image) + '" alt="' + RAM.esc(p.title) +
+          '<div class="card__thumb"><img src="' + RAM.esc(RAM.path(p.image)) + '" alt="' + RAM.esc(p.title) +
             '" loading="lazy" width="800" height="600"></div>' +
           '<div class="card__body">' +
             '<span class="t-caption" style="color:var(--red-500);font-weight:700">' + typeLabel(p.type) + "</span>" +

@@ -17,3 +17,10 @@ Desktop.ini
 
 # 업로드 전 원본 사진 보관용 (용량이 큰 원본은 저장소에 올리지 않습니다)
 assets/img/_original/
+
+# 비밀값 · 로컬 설정 (Pages 가 저장소 루트를 그대로 공개하므로 실수로 올리면 바로 노출된다)
+.env
+.env.*
+*.pem
+*.key
+.claude/settings.local.json
