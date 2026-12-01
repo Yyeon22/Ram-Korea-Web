@@ -4,7 +4,9 @@
 # 항상 HTTPS 로만 접속 (1년)
 # 허용한 곳의 스크립트·스타일·이미지만 불러온다.
 #   cdn.jsdelivr.net        Pretendard 글꼴
-#   unpkg.com               Leaflet 지도 (오시는 길)
+#   unpkg.com/leaflet@1.9.4 Leaflet 지도 (오시는 길) — 이 버전의 파일만 허용.
+#                           unpkg 는 누구나 올린 npm 패키지를 내려주므로 도메인 전체를
+#                           열어 두지 않는다. Leaflet 버전을 바꾸면 아래 주소도 함께 바꿀 것.
 #   *.tile.openstreetmap.org 지도 타일
 #   cloudflareinsights.com  Cloudflare 방문 통계
 # 외부 서비스를 새로 붙이면 여기에 주소를 추가해야 동작한다.
@@ -15,7 +17,7 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: geolocation=(), microphone=(), camera=(), interest-cohort=()
   Strict-Transport-Security: max-age=31536000; includeSubDomains
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://unpkg.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' data: https://unpkg.com https://*.tile.openstreetmap.org; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://unpkg.com/leaflet@1.9.4/dist/leaflet.js https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com/leaflet@1.9.4/dist/leaflet.css; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' data: https://unpkg.com/leaflet@1.9.4/dist/images/ https://*.tile.openstreetmap.org; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests
 
 # 이미지·폰트 — 하루 캐시 (교체가 드물다)
 /assets/img/*
