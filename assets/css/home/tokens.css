@@ -1,0 +1,37 @@
+/* RAM KOREA · 메인 페이지 토큰 (Hallmark 스캐폴드, 브랜드 값으로 채움)
+   네이비·CI 레드는 assets/css/base.css 의 회사 토큰(--navy-900 #131a23, --red-500 #D93128, --red-text #C6291F)을 OKLCH로 옮긴 것. */
+:root {
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
+  --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.75rem); --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
+  --text-section: clamp(2rem, 2.5vw + 1rem, 3.5rem); --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem); --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --color-error: oklch(52% 0.19 27); --color-success: oklch(50% 0.12 150);
+  --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+
+  /* 종이와 잉크: 회사 네이비(hue 255) 쪽으로 기운 중성색 */
+  --color-paper: oklch(97.6% 0.006 255); --color-paper-2: oklch(94.6% 0.009 255); --color-paper-3: oklch(91% 0.011 255);
+  --color-ink: oklch(22.5% 0.026 255); --color-ink-2: oklch(36% 0.022 255); --color-muted: oklch(47% 0.018 255);
+  --color-rule: oklch(87% 0.011 255);
+  /* CI 레드: 밝은 종이 위 글자·버튼용(#C6291F 계열) */
+  --color-accent: oklch(52.5% 0.19 29); --color-accent-2: oklch(46% 0.17 29); --color-accent-ink: oklch(98.6% 0.006 29); --color-focus: oklch(55% 0.2 29);
+
+  /* 어두운 면: 내비 슬랩, 히어로, 마무리 띠 (#131a23) */
+  --color-night: oklch(20.5% 0.022 255); --color-night-2: oklch(26% 0.024 255);
+  --color-night-ink: oklch(96.5% 0.006 255); --color-night-ink-2: oklch(84% 0.014 255); --color-night-rule: oklch(36% 0.022 255);
+  --color-night-accent: oklch(68% 0.16 28); --color-night-focus: oklch(74% 0.15 28);
+  /* 히어로 사진 위 글자를 받치는 막 */
+  --scrim-strong: oklch(16% 0.022 255 / 0.88); --scrim-mid: oklch(16% 0.022 255 / 0.45); --scrim-clear: oklch(16% 0.022 255 / 0);
+
+  /* 글꼴: Pretendard 한 가족 (브랜드 서체) */
+  --font-display: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", ui-sans-serif, sans-serif;
+  --font-body: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", ui-sans-serif, system-ui, sans-serif;
+  --font-outlier: var(--font-body);
+  --display-weight: 800;
+
+  --radius-card: 4px; --radius-pill: 999px; --radius-input: 4px; --rule-hair: 1px; --shadow-card: none;
+  --tracking-display: -0.035em;
+  --nav-h: 72px;
+}

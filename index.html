@@ -29,11 +29,8 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/css/base.css?v=20261201">
-<link rel="stylesheet" href="assets/css/layout.css?v=20261201">
-<link rel="stylesheet" href="assets/css/components.css?v=20261201">
-<link rel="stylesheet" href="assets/css/home.css?v=20261201">
-<link rel="stylesheet" href="assets/css/mobile.css?v=20261201">
+<!-- 메인 페이지 전용 스타일시트 (Hallmark 리디자인). 하위 페이지는 기존 공용 CSS를 그대로 쓴다. -->
+<link rel="stylesheet" href="assets/css/home.css?v=20261202">
 
 <script type="application/ld+json">
 {
@@ -68,7 +65,7 @@
 <body data-base="">
 <a class="skip-link" href="#main">본문 바로가기</a>
 
-<!-- ===================== 헤더 ===================== -->
+<!-- ===================== 헤더 (네이비 슬랩) ===================== -->
 <header class="site-header is-transparent">
   <div class="container header__inner">
     <a class="logo" href="index.html">
@@ -167,229 +164,167 @@
 
 <main id="main">
 
-  <!-- ===================== 히어로 ===================== -->
+  <!-- ===================== 히어로 (Poster) ===================== -->
   <section class="hero">
     <div class="hero__bg">
       <!-- 회사소개서 표지 사진 (원본에서 추출). 더 좋은 사진이 생기면 경로만 바꾸면 됩니다. -->
       <img src="assets/img/hero-city-night.webp" alt="밤의 도시 전경과 아파트 단지" width="1501" height="758" fetchpriority="high">
     </div>
     <div class="container hero__inner">
-      <span class="hero__eyebrow">건설사업관리 · 정비사업전문관리 · 리모델링 · 도시빅데이터</span>
-      <h1 class="hero__title">RAM은 사람을<br>가장 소중히 <span class="em">생각합니다.</span></h1>
-      <p class="hero__desc">
-        도시를 새롭게 하는 일은 결국 사람의 삶을 바꾸는 일입니다.<br>
-        (주)람코리아는 사업의 모든 단계에서 그곳에 사는 사람을 먼저 생각합니다.
-      </p>
+      <h1 class="hero__title">RAM은 사람을<br>가장 소중히 생각합니다.</h1>
+      <p class="hero__desc">도시를 새롭게 하는 일은 결국 사람의 삶을 바꾸는 일입니다.</p>
       <div class="hero__actions">
-        <a class="btn btn--primary" href="about/philosophy.html">
-          기업이념 보기
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
-        <a class="btn btn--ghost" href="projects/index.html">사업실적 보기</a>
+        <a class="btn btn--primary" href="projects/index.html">사업실적 보기</a>
+        <a class="btn btn--ghost" href="about/philosophy.html">기업이념 보기</a>
       </div>
     </div>
-    <a class="hero__scroll" href="#philosophy" aria-label="아래로 스크롤">
-      SCROLL
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-        <path d="M12 4v15M6 13l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-    </a>
   </section>
 
-  <!-- ===================== 기업이념 요약 ===================== -->
-  <section class="section" id="philosophy">
-    <div class="container philosophy">
-      <div class="philosophy__text reveal">
-        <span class="t-eyebrow">PHILOSOPHY</span>
-        <h2 class="t-h2" style="margin-top:18px">사람 <span class="text-accent">람(RAM)</span>,<br>이름에 회사의 생각을 담았습니다.</h2>
-        <p class="t-lead" style="margin-top:20px">
+  <!-- ===================== 주요 실적 (레일) ===================== -->
+  <section class="section works" aria-labelledby="works-title">
+    <div class="container">
+      <div class="slider" data-slider>
+        <div class="works__head">
+          <h2 id="works-title">주요 사업실적</h2>
+          <div class="slider__nav">
+            <button class="slider__btn" type="button" data-slider-prev aria-label="이전 실적">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button class="slider__btn" type="button" data-slider-next aria-label="다음 실적">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="slider__viewport">
+          <div class="slider__track" id="featuredWorks"></div>
+        </div>
+        <div class="works__foot">
+          <div class="slider__dots"></div>
+          <a class="btn btn--line" href="projects/index.html">전체 실적 보기</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 사업영역 (행) ===================== -->
+  <section class="section biz" aria-labelledby="biz-title">
+    <div class="container biz__grid">
+      <div class="biz__head">
+        <h2 id="biz-title">주요 사업분야</h2>
+        <p class="lead">도시정비사업의 기획부터 준공까지, 단계마다 필요한 전문 관리 서비스를 제공합니다.</p>
+      </div>
+      <ul class="biz__list">
+        <li>
+          <a class="biz-row" href="business/cm.html">
+            <h3 class="biz-row__title">건설사업관리 CM</h3>
+            <p class="biz-row__desc">기획, 설계, 조달, 시공, 운영유지 전 과정을 분야별 전문가가 체계적으로 관리합니다.</p>
+            <svg class="biz-row__go" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </li>
+        <li>
+          <a class="biz-row" href="business/maintenance.html">
+            <h3 class="biz-row__title">정비사업전문관리</h3>
+            <p class="biz-row__desc">추진위원회 구성부터 조합설립, 사업시행, 관리처분, 청산까지 전 과정을 수행합니다.</p>
+            <svg class="biz-row__go" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </li>
+        <li>
+          <a class="biz-row" href="business/remodeling.html">
+            <h3 class="biz-row__title">리모델링</h3>
+            <p class="biz-row__desc">준공 15년이 지난 공동주택의 증축, 성능개선을 컨설팅합니다.</p>
+            <svg class="biz-row__go" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </li>
+        <li>
+          <a class="biz-row" href="business/urban-planning.html">
+            <h3 class="biz-row__title">도시계획사업</h3>
+            <p class="biz-row__desc">도시관리계획, 지구단위계획, 개발행위허가, 토지적성평가를 수행합니다.</p>
+            <svg class="biz-row__go" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </li>
+        <li>
+          <a class="biz-row" href="business/bigdata.html">
+            <h3 class="biz-row__title">도시빅데이터</h3>
+            <p class="biz-row__desc">자체 빅데이터연구소를 통해 상권 MD 분석 등 도시 빅데이터 솔루션을 제공합니다.</p>
+            <svg class="biz-row__go" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== 기업이념 (스플릿) ===================== -->
+  <section class="section philosophy" id="philosophy" aria-labelledby="philosophy-title">
+    <div class="container philosophy__grid">
+      <figure class="philosophy__visual">
+        <!-- 회사소개서 표지 사진에서 발췌. 사무실·임직원 사진이 생기면 교체하면 좋습니다. -->
+        <img src="assets/img/philosophy-night.webp" alt="밤의 아파트 단지와 도심 가로" width="1011" height="758" loading="lazy">
+        <figcaption class="philosophy__badge">
+          <strong>사람 중심</strong>
+          <span>People First, Since 2018</span>
+        </figcaption>
+      </figure>
+      <div class="philosophy__text">
+        <h2 id="philosophy-title">사람 람(RAM), 이름에<br>회사의 생각을 담았습니다.</h2>
+        <p class="lead">
           순우리말 ‘사람’의 <strong>‘람’</strong>을 영문 <strong>RAM</strong>으로 표기했습니다.
           기업의 최우선 가치를 사람에 둔다는 창업 이념을 사명 그대로 옮긴 것입니다.
         </p>
         <ul class="ram-letters">
           <li>
-            <span class="letter">R</span>
-            <span class="word">Respect · 존중
-              <span class="desc">조합원과 주민, 함께 일하는 모든 사람을 먼저 존중합니다.</span>
-            </span>
+            <span class="letter" aria-hidden="true">R</span>
+            <span class="word">Respect <span class="word__ko">존중</span></span>
+            <span class="desc">조합원과 주민, 함께 일하는 모든 사람을 먼저 존중합니다.</span>
           </li>
           <li>
-            <span class="letter">A</span>
-            <span class="word">Ability · 전문성
-              <span class="desc">도시정비 전 과정을 이해하는 전문 인력이 사업을 이끕니다.</span>
-            </span>
+            <span class="letter" aria-hidden="true">A</span>
+            <span class="word">Ability <span class="word__ko">전문성</span></span>
+            <span class="desc">도시정비 전 과정을 이해하는 전문 인력이 사업을 이끕니다.</span>
           </li>
           <li>
-            <span class="letter">M</span>
-            <span class="word">Mind · 진심
-              <span class="desc">눈앞의 이익보다 오래 남을 신뢰를 먼저 생각합니다.</span>
-            </span>
+            <span class="letter" aria-hidden="true">M</span>
+            <span class="word">Mind <span class="word__ko">진심</span></span>
+            <span class="desc">눈앞의 이익보다 오래 남을 신뢰를 먼저 생각합니다.</span>
           </li>
         </ul>
-        <a class="link-more" style="margin-top:28px" href="about/philosophy.html">
-          기업이념 자세히 보기
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
-      </div>
-      <div class="philosophy__visual reveal" data-delay="2">
-        <!-- 회사소개서 표지 사진에서 발췌. 사무실·임직원 사진이 생기면 교체하면 좋습니다. -->
-        <img src="assets/img/philosophy-night.webp" alt="밤의 아파트 단지와 도심 가로" width="1011" height="758" loading="lazy">
-        <div class="philosophy__badge">
-          <strong>사람 중심</strong>
-          <span>People First, Since 2018</span>
-        </div>
+        <a class="link-more" href="about/philosophy.html">기업이념 자세히 보기</a>
       </div>
     </div>
   </section>
 
-  <!-- ===================== 사업영역 ===================== -->
-  <section class="section section--alt">
-    <div class="container">
-      <div class="section-head is-center reveal">
-        <span class="t-eyebrow is-center">BUSINESS</span>
-        <h2 class="t-h2">주요 사업분야</h2>
-        <p class="t-lead">도시정비사업의 기획부터 준공까지, 단계마다 필요한 전문 관리 서비스를 제공합니다.</p>
-      </div>
-
-      <div class="grid grid--3">
-        <a class="biz-card reveal" href="business/cm.html">
-          <span class="biz-card__num">01</span>
-          <svg class="biz-card__icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-            <path d="M6 42h36M10 42V18l14-10 14 10v24" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M19 42V28h10v14M18 20h4M26 20h4" stroke-linecap="round"/>
-          </svg>
-          <h3 class="biz-card__title">건설사업관리 <span style="font-size:.7em">CM</span></h3>
-          <p class="biz-card__desc">기획·설계·조달·시공·운영유지 전 과정을 분야별 전문가가 체계적으로 관리합니다.</p>
-          <span class="biz-card__arrow">자세히 보기
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </span>
-        </a>
-
-        <a class="biz-card reveal" data-delay="1" href="business/maintenance.html">
-          <span class="biz-card__num">02</span>
-          <svg class="biz-card__icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-            <path d="M4 42h40M8 42V14h14v28M22 42V6h18v36" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M13 21h4M13 29h4M28 15h6M28 24h6M28 33h6" stroke-linecap="round"/>
-          </svg>
-          <h3 class="biz-card__title">정비사업전문관리</h3>
-          <p class="biz-card__desc">추진위원회 구성부터 조합설립·사업시행·관리처분·청산까지 전 과정을 수행합니다.</p>
-          <span class="biz-card__arrow">자세히 보기
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </span>
-        </a>
-
-        <a class="biz-card reveal" data-delay="2" href="business/remodeling.html">
-          <span class="biz-card__num">03</span>
-          <svg class="biz-card__icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-            <path d="M10 42V12h20v30M30 26h10v16" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M6 42h38M17 20h6M17 30h6" stroke-linecap="round"/>
-            <path d="M34 6l4 4-9 9-5 1 1-5 9-9Z" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          <h3 class="biz-card__title">리모델링</h3>
-          <p class="biz-card__desc">준공 15년이 지난 공동주택의 증축·성능개선을 컨설팅합니다.</p>
-          <span class="biz-card__arrow">자세히 보기
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </span>
-        </a>
-
-        <a class="biz-card reveal" data-delay="1" href="business/urban-planning.html">
-          <span class="biz-card__num">04</span>
-          <svg class="biz-card__icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-            <path d="M6 12l12-5 12 5 12-5v29l-12 5-12-5-12 5V12Z" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M18 7v29M30 12v29" stroke-linecap="round"/>
-          </svg>
-          <h3 class="biz-card__title">도시계획사업</h3>
-          <p class="biz-card__desc">도시관리계획, 지구단위계획, 개발행위허가, 토지적성평가를 수행합니다.</p>
-          <span class="biz-card__arrow">자세히 보기
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </span>
-        </a>
-
-        <a class="biz-card reveal" data-delay="2" href="business/bigdata.html">
-          <span class="biz-card__num">05</span>
-          <svg class="biz-card__icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-            <path d="M6 42h36" stroke-linecap="round"/>
-            <path d="M12 42V26M22 42V14M32 42V32M42 42V8" stroke-linecap="round"/>
-            <circle cx="12" cy="21" r="3"/><circle cx="22" cy="9" r="3"/><circle cx="32" cy="27" r="3"/>
-          </svg>
-          <h3 class="biz-card__title">도시빅데이터</h3>
-          <p class="biz-card__desc">자체 빅데이터연구소를 통해 상권 MD 분석 등 도시 빅데이터 솔루션을 제공합니다.</p>
-          <span class="biz-card__arrow">자세히 보기
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================== 주요 실적 ===================== -->
-  <section class="section">
-    <div class="container">
-      <div class="slider-head reveal">
-        <div>
-          <span class="t-eyebrow">PROJECTS</span>
-          <h2 class="t-h2" style="margin-top:18px">주요 사업실적</h2>
-        </div>
-        <div class="slider__nav">
-          <button class="slider__btn" type="button" data-slider-prev aria-label="이전 실적">
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <button class="slider__btn" type="button" data-slider-next aria-label="다음 실적">
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-        </div>
-      </div>
-
-      <div class="slider reveal" data-slider>
-        <div class="slider__viewport">
-          <div class="slider__track" id="featuredWorks"></div>
-        </div>
-        <div class="slider__dots"></div>
-      </div>
-
-      <div style="margin-top:40px;text-align:center">
-        <a class="btn btn--line" href="projects/index.html">전체 실적 보기</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================== 공지 / 보도자료 ===================== -->
-  <section class="section section--alt">
+  <!-- ===================== 공지 / 보도자료 (띠) ===================== -->
+  <section class="section news-band" aria-label="새 소식">
     <div class="container news">
-      <div class="reveal">
+      <div class="news__col">
         <div class="news__head">
           <h3>공지사항</h3>
-          <a class="link-more" href="pr/notice.html">더보기
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
+          <a class="link-more" href="pr/notice.html">더보기</a>
         </div>
         <ul class="news__list" id="latestNotices"></ul>
       </div>
-      <div class="reveal" data-delay="1">
+      <div class="news__col">
         <div class="news__head">
           <h3>보도자료·갤러리</h3>
-          <a class="link-more" href="pr/press.html">더보기
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
+          <a class="link-more" href="pr/press.html">더보기</a>
         </div>
         <ul class="news__list" id="latestPress"></ul>
       </div>
     </div>
   </section>
 
-  <!-- ===================== 문의 CTA ===================== -->
-  <section class="cta">
-    <div class="container cta__inner reveal">
-      <h2 class="cta__title">사업에 대해 궁금한 점이 있으신가요?</h2>
-      <p class="cta__desc">재건축·재개발·리모델링 관련 문의는 대표전화로 연락 주시면 담당자가 안내해 드리겠습니다.</p>
-      <a class="cta__tel" href="tel:0245577773">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        02-455-7773
-      </a>
-      <div class="cta__actions">
-        <a class="btn btn--ghost" href="about/location.html">오시는 길</a>
+  <!-- ===================== 문의 (마무리 띠) ===================== -->
+  <section class="cta" aria-labelledby="cta-title">
+    <div class="container cta__inner">
+      <div class="cta__text">
+        <h2 class="cta__title" id="cta-title">사업에 대해 궁금한 점이 있으신가요?</h2>
+        <p class="cta__desc">재건축, 재개발, 리모델링 관련 문의는 대표전화로 연락 주시면 담당자가 안내해 드리겠습니다.</p>
+      </div>
+      <div class="cta__contact">
+        <a class="cta__tel" href="tel:0245577773">02-455-7773</a>
+        <p class="cta__addr">서울시 광진구 자양로19길 8, 3층</p>
+        <div class="cta__actions">
+          <a class="btn btn--ghost" href="about/location.html">오시는 길</a>
+        </div>
       </div>
     </div>
   </section>
@@ -442,7 +377,7 @@
     </div>
 
     <div class="footer__bottom">
-      <p>&copy; <span data-year>2026</span> RAM KOREA CO., LTD. All rights reserved.</p>
+      <p>&copy; <span data-year>2026</span> RAM KOREA CO., LTD.</p>
       <div class="footer__policy">
         <a class="is-strong" href="privacy.html">개인정보처리방침</a>
       </div>
