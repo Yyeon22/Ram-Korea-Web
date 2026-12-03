@@ -4,7 +4,7 @@
    (CSP 적용을 위해 인라인 스크립트에서 분리)
    ============================================================ */
 (function () {
-  var location = [37.539205683045, 127.08268274182];
+  var location = [37.5372848, 127.0826520];
   var map = L.map("companyMap").setView(location, 17);
 
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
@@ -22,5 +22,5 @@
 
   L.marker(location, { icon: companyIcon, title: "(주)람코리아" })
     .addTo(map)
-    .bindPopup("<strong>(주)람코리아</strong><br>서울시 광진구 자양로19길 8, 3층");
+    .bindPopup("<strong>(주)람코리아</strong><br>서울시 광진구 아차산로 355, 302호");
 })();

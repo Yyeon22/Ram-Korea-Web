@@ -411,7 +411,7 @@ select.form__control {
   white-space: nowrap;
 }
 .detail-nav__item:not(.is-disabled):hover { border-color: var(--navy-800); background: var(--gray-50); }
-.detail-nav__item.is-disabled { color: var(--gray-400); }
+.detail-nav__item.is-disabled { color: var(--text-muted); }
 .detail-nav__item.is-disabled strong { font-weight: 400; }
 
 @media (max-width: 680px) {
