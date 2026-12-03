@@ -17,6 +17,22 @@
 window.RAM_PROJECTS = [
   /* ---------- 건설사업관리 (PM / CM) ---------- */
   {
+    id: "cheonho-397",
+    title: "천호동 397-149 재개발정비사업",
+    category: "건설사업관리",
+    stage: "",
+    featured: true,
+    location: "서울특별시 강동구 천호동 397-419번지 일대",
+    scale: "지하 3층 ~ 지상 23층",
+    area: "19,292.3㎡",
+    floorArea: "66,889.83㎡",
+    households: "420세대",
+    role: "CM(건설사업관리)",
+    summary: "",
+    thumb: "assets/img/work/cheonho-397.webp",
+    images: ["assets/img/work/cheonho-397.webp"]
+  },
+  {
     id: "hangang-mansion",
     title: "한강맨션아파트 주택재건축정비사업 — 상가",
     category: "건설사업관리",
@@ -175,22 +191,6 @@ window.RAM_PROJECTS = [
     summary: "",
     thumb: "assets/img/work/buchang.webp",
     images: ["assets/img/work/buchang.webp"]
-  },
-  {
-    id: "cheonho-397",
-    title: "천호동 397-149 재개발정비사업",
-    category: "건설사업관리",
-    stage: "",
-    featured: false,
-    location: "서울특별시 강동구 천호동 397-419번지 일대",
-    scale: "지하 3층 ~ 지상 23층",
-    area: "19,292.3㎡",
-    floorArea: "66,889.83㎡",
-    households: "420세대",
-    role: "CM(건설사업관리)",
-    summary: "",
-    thumb: "assets/img/work/cheonho-397.webp",
-    images: ["assets/img/work/cheonho-397.webp"]
   },
   {
     id: "seocho-mujigae",

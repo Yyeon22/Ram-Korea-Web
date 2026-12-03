@@ -289,7 +289,7 @@
   RAM.renderFeaturedWorks = function (sel) {
     var track = $(sel);
     if (!track || !window.RAM_PROJECTS) return;
-    var list = RAM_PROJECTS.filter(function (p) { return p.featured; }).slice(0, 8);
+    var list = RAM_PROJECTS.filter(function (p) { return p.featured; }).slice(0, 9);
     track.innerHTML = list.map(function (item) {
       return '<div class="slider__slide">' + RAM.workCard(item) + "</div>";
     }).join("");
