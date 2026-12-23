@@ -213,7 +213,11 @@ address { font-style: normal; }
   transform: translateY(24px);
   transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
   will-change: opacity, transform;
+  /* site.js 가 실행되지 않으면 3초 뒤 내용을 그냥 보여 준다 */
+  animation: reveal-fallback 0s 3s forwards;
 }
+.has-reveal .reveal { animation: none; }
+@keyframes reveal-fallback { to { opacity: 1; transform: none; } }
 .reveal.is-visible { opacity: 1; transform: none; }
 .reveal[data-delay="1"] { transition-delay: 0.08s; }
 .reveal[data-delay="2"] { transition-delay: 0.16s; }
@@ -245,6 +249,8 @@ address { font-style: normal; }
 @media print {
   .site-header, .site-footer, .to-top, .hero__scroll { display: none !important; }
   body { color: #000; }
+  /* 아직 스크롤하지 않은 구역도 인쇄되도록 */
+  .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
 }
 
 /* 어두운 배경 위 자리표시자 */

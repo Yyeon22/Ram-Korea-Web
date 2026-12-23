@@ -39,14 +39,14 @@ def load_projects():
     src = read("data/projects.js")
     body = src[src.index("=", src.index("window.RAM_PROJECTS")) + 1:]
     body = body[:body.rindex("]") + 1]
-    out, i, n = [], 0, len(body)
-    while i < n:  # 문자열은 그대로 두고 주석만 걷어낸다
+    out, strings, i, n = [], [], 0, len(body)
+    while i < n:  # 주석은 걷어내고, 문자열은 아래 치환에 걸리지 않게 "번호" 로 바꿔 둔다
         c = body[i]
         if c == '"':
             j = i + 1
             while body[j] != '"':
                 j += 2 if body[j] == "\\" else 1
-            out.append(body[i:j + 1]); i = j + 1
+            out.append('"{}"'.format(len(strings))); strings.append(body[i:j + 1]); i = j + 1
         elif body.startswith("/*", i):
             i = body.index("*/", i) + 2
         elif body.startswith("//", i):
@@ -56,6 +56,7 @@ def load_projects():
     text = "".join(out)
     text = re.sub(r'([{,]\s*)([A-Za-z_]\w*)\s*:', r'\1"\2":', text)  # 키에 따옴표
     text = re.sub(r",(\s*[}\]])", r"\1", text)                       # 끝 쉼표 제거
+    text = re.sub(r'"(\d+)"', lambda m: strings[int(m.group(1))], text)  # 문자열 되돌리기
     return json.loads(text)
 
 
@@ -74,6 +75,11 @@ def plain(s, fallback):
 
 def page_name(item):
     return item["id"] + ".html"
+
+
+def page_url(item):
+    """검색엔진에 알리는 대표 주소. Cloudflare Pages 가 .html 을 떼고 이동시키므로 처음부터 뺀다."""
+    return "{}/projects/{}".format(SITE, item["id"])
 
 
 def render_detail(item, prev, nxt):
@@ -120,7 +126,7 @@ def build_page(template, item, prev, nxt):
     title = plain(item["title"], "사업실적")
     desc_src = item.get("summary") or "{} — (주)람코리아 {} 실적입니다.".format(title, item.get("category", ""))
     desc = esc(plain(desc_src, "").strip())
-    url = "{}/projects/{}".format(SITE, page_name(item))
+    url = page_url(item)
     full_title = esc(title + " | (주)람코리아")
 
     out = template
@@ -150,9 +156,9 @@ def update_sitemap(projects):
     start, end = "  <!-- projects:start (자동 생성) -->", "  <!-- projects:end -->"
     today = date.today().isoformat()
     block = start + "\n" + "".join(
-        "  <url>\n    <loc>{}/projects/{}</loc>\n    <lastmod>{}</lastmod>\n"
+        "  <url>\n    <loc>{}</loc>\n    <lastmod>{}</lastmod>\n"
         "    <changefreq>monthly</changefreq>\n    <priority>0.6</priority>\n  </url>\n"
-        .format(SITE, esc(page_name(p)), today) for p in projects
+        .format(esc(page_url(p)), today) for p in projects
     ) + end
     if start in sm:
         sm = re.sub(re.escape(start) + r".*?" + re.escape(end), lambda m: block, sm, flags=re.S)

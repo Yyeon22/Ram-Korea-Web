@@ -260,7 +260,7 @@ python -c "from PIL import Image; Image.open('사진.jpg').save('사진.webp', q
 | 파일 | 역할 |
 |---|---|
 | `_headers` | 보안 헤더와 캐시 시간. 이미지 1일 / CSS·JS 는 매번 서버 확인 / `data/` 5분 |
-| `_redirects` | 구 주소 → 새 주소 301 이동, `/about` 같은 짧은 주소 처리 |
+| `_redirects` | 구 주소 → 새 주소 301 이동, `/about` 같은 짧은 주소 처리, 작업용 파일(README·tools 등) 공개 막기 |
 | `404.html` | 없는 주소로 들어왔을 때 표시. 어느 경로에서나 뜨도록 링크가 절대경로입니다 |
 
 > 다른 호스팅(카페24·가비아 등)으로 바꾸실 경우 `_headers` 와 `_redirects` 는
@@ -272,8 +272,8 @@ python -c "from PIL import Image; Image.open('사진.jpg').save('사진.webp', q
 
 ### 공개일 · 호스팅 정보
 
-- **공개일 2026년 10월 8일** — 개인정보처리방침 시행일(`privacy.html` 제12조)과
-  첫 공지(`data/notices.js`) 날짜에 반영되어 있습니다.
+- **개인정보처리방침 시행일 2027년 1월 8일** — `privacy.html` 제12조와
+  변경 안내 공지(`data/notices.js` 의 `notice-002`)에 적혀 있습니다.
   방침 내용을 바꿀 때는 제12조 문구대로 **시행 7일 전에 공지**하고 시행일을 새로 적어 주세요.
 - **호스팅 업체명** — 개인정보처리방침 제5조(위탁)에 `Cloudflare, Inc.` 로 적어 두었습니다.
   다른 호스팅을 쓰시면 업체명과 국외 이전 문구를 맞춰 주세요.

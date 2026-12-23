@@ -1,18 +1,33 @@
 # Cloudflare Pages 리다이렉트 규칙
 # https://developers.cloudflare.com/pages/configuration/redirects/
+# 도착 주소에는 .html 을 붙이지 않는다. (붙이면 Cloudflare 가 떼느라 한 번 더 이동한다)
+# 별표(*) 규칙은 고정 주소 규칙보다 아래에 둔다.
 
 # 구 사업영역 주소 → 새 주소 (검색엔진에 남아 있을 경우 대비)
-/business/reconstruction.html   /business/maintenance.html    301
-/business/redevelopment.html    /business/maintenance.html    301
-/business/urban-renewal.html    /business/maintenance.html    301
+/business/reconstruction.html   /business/maintenance    301
+/business/redevelopment.html    /business/maintenance    301
+/business/urban-renewal.html    /business/maintenance    301
 
 # 삭제된 고객문의 페이지 → 오시는 길 (기존 링크·검색결과 대비)
-/contact              /about/location.html   301
-/contact/index.html   /about/location.html   301
-/contact/*            /about/location.html   301
+/contact              /about/location   301
+/contact/index.html   /about/location   301
 
-# 디렉터리 접근 시 목록 페이지로
-/projects   /projects/index.html   301
-/pr         /pr/notice.html        301
-/about      /about/ceo.html        301
-/business   /business/cm.html      301
+# 디렉터리 접근 시 첫 페이지로 (끝에 / 가 있어도, 없어도)
+/projects    /projects/      301
+/pr          /pr/notice      301
+/pr/         /pr/notice      301
+/about       /about/ceo      301
+/about/      /about/ceo      301
+/business    /business/cm    301
+/business/   /business/cm    301
+
+# 방문자에게 보일 필요가 없는 작업용 파일 → 메인
+# (저장소 루트가 그대로 공개되므로 여기서 막는다. 작업용 파일이 늘면 추가할 것)
+/README.md          /   302
+/skills-lock.json   /   302
+
+/contact/*      /about/location   301
+/tools/*        /   302
+/.claude/*      /   302
+/.hallmark/*    /   302
+/.impeccable/*  /   302
