@@ -98,7 +98,9 @@
 
   /* ---------- 3. 현재 메뉴 자동 표시 ---------- */
   (function currentMenu() {
-    function norm(p) { return p.replace(/index\.html$/, "").replace(/\/$/, "/"); }
+    /* 배포 서버(Cloudflare Pages)는 주소에서 .html 을 떼므로 양쪽 모두 떼고 비교한다.
+       예) /about/ceo.html = /about/ceo   ·   /projects/index.html = /projects/ */
+    function norm(p) { return p.replace(/\/index(\.html)?$/, "/").replace(/\.html$/, ""); }
     var here = norm(location.pathname);
 
     $$(".gnb a, .mobile-nav a, .tabs__link").forEach(function (a) {
@@ -135,6 +137,8 @@
   (function reveal() {
     var items = $$(".reveal");
     if (!items.length) return;
+    /* 이 스크립트가 못 뜰 때를 위한 자동 표시(base.css)를 끈다 */
+    document.documentElement.classList.add("has-reveal");
     if (!("IntersectionObserver" in window) ||
         window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       items.forEach(function (el) { el.classList.add("is-visible"); });
@@ -241,6 +245,16 @@
 
     if (prev) prev.addEventListener("click", function () { index = Math.max(0, index - 1); render(); });
     if (next) next.addEventListener("click", function () { index = Math.min(maxIndex(), index + 1); render(); });
+
+    /* 키보드 : 화면 밖 카드에 포커스가 가면 그 카드가 보이도록 옮긴다 */
+    track.addEventListener("focusin", function (e) {
+      var i = slides().indexOf(e.target.closest(".slider__slide"));
+      if (i < 0) return;
+      if (i < index) index = i;
+      else if (i >= index + perView()) index = i - perView() + 1;
+      else return;
+      render();
+    });
 
     /* 터치 스와이프 */
     var x0 = null;
