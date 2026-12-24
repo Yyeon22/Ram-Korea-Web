@@ -76,7 +76,7 @@ Ram/
 │       ├─ philosophy-night.webp  기업이념 사진 (회사소개서 표지 발췌)
 │       ├─ biz/                  사업영역 4개 페이지 이미지 (회사소개서 발췌)
 │       ├─ logo*.svg             회사 공식 로고 (PDF 벡터 원본 추출)
-│       └─ work/                 실적 조감도 21장 + 대체 그래픽
+│       └─ work/                 실적 조감도 22장 + 대체 그래픽
 │
 ├─ tools/
 │   └─ build_projects.py   실적 상세 페이지 + sitemap.xml 생성기
@@ -160,7 +160,7 @@ pr/press.html?id=press-001            보도자료 상세
 
 ## 4. 이미지 교체
 
-실적 사진 21장은 **회사소개서 PDF에서 추출한 실제 조감도**입니다 (`assets/img/work/<실적id>.webp`).
+실적 사진 22장은 **회사소개서 PDF에서 추출한 실제 조감도**입니다 (`assets/img/work/<실적id>.webp`).
 메인·서브 상단, 기업이념, 사업영역 이미지 모두 회사소개서에서 가져왔습니다.
 **임시 이미지는 더 이상 없습니다.**
 대표이사 사진은 대표님 뜻에 따라 넣지 않기로 했습니다 (CEO 인사말은 글만 표시).
@@ -171,7 +171,7 @@ pr/press.html?id=press-001            보도자료 상세
 | 서브 상단 | 위와 같은 파일 | 교체 시 `assets/css/sub.css` 맨 아래 경로도 함께 수정 |
 | 기업이념 | ✅ `assets/img/philosophy-night.webp` (회사소개서 표지 발췌) | 사무실·회의 사진이 생기면 교체 (1200×900) |
 | 대표이사 | 사진 없이 글만 (대표님 뜻) | 마음이 바뀌면 `about/ceo.html` 상단 주석 해제 후 `assets/img/ceo.jpg` 추가 |
-| 실적 사진 | ✅ `assets/img/work/<실적id>.webp` 21장 (회사소개서 조감도) | 준공 사진이 생기면 같은 파일명으로 덮어쓰기 |
+| 실적 사진 | ✅ `assets/img/work/<실적id>.webp` 22장 (회사소개서 조감도) | 준공 사진이 생기면 같은 파일명으로 덮어쓰기 |
 | 사업영역 | ✅ `assets/img/biz/*.webp` 4장 (회사소개서 발췌) — 도시계획사업만 그래픽 | 현장 사진이 생기면 교체 |
 | 심볼·로고 | ✅ 완료 — 회사소개서 PDF 벡터 원본에서 추출 | `logo.svg`(밝은 배경) / `logo-light.svg`(어두운 배경) / `logo-mark*.svg`(심볼) / `favicon.svg` |
 | 공유 썸네일 | ✅ `assets/img/og-image.jpg` (1200×630, 회사소개서 표지 + 로고) | 카톡·문자로 링크를 보낼 때 뜨는 미리보기. 바꾸려면 같은 크기로 덮어쓰기 |
